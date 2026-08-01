@@ -6,12 +6,9 @@ La documentación técnica de referencia está en [docs/documentation.pdf](docs/
 
 ## Demo
 
-<video controls width="100%">
-  <source src="docs/video.mp4" type="video/mp4">
-  Tu navegador no soporta la reproducción de video MP4.
-</video>
+![Demo del cliente web](docs/video.gif)
 
-Si GitHub no muestra el reproductor en el README, abre el video directamente: [docs/video.mp4](docs/video.mp4).
+Ver demo en MP4: [docs/video.mp4](docs/video.mp4).
 
 ## Arquitectura
 
@@ -235,4 +232,4 @@ curl -s -X POST http://127.0.0.1:8080/api/chat \
 - Usa un `thread_id` nuevo para pruebas independientes.
 - Si cambias código Python mientras el client está activo, reinicia el servidor.
 - Si una llamada falla con errores de tool-calling, revisa que el historial no contenga `AIMessage` con `tool_calls` sin su `ToolMessage` correspondiente.
-- El README usa `docs/video.mp4` porque GitHub y los navegadores suelen reproducir MP4 con más consistencia que MOV.
+- El README muestra `docs/video.gif` porque GitHub renderiza GIFs animados directamente en Markdown. El MP4 queda enlazado como versión de mejor calidad.
