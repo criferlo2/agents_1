@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Customer Support MAS Client Cris Lom</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Customer Support MAS Cris Lom</p>
+            <h1>Cliente de verificación de agentes</h1>
+          </div>
+          <div class="status" id="status">Listo</div>
+        </header>
+
+        <section class="controls" aria-label="Configuración">
+          <label>
+            Thread ID
+            <input id="threadId" value="web-demo-001" autocomplete="off" />
+          </label>
+          <label>
+            Operador
+            <input id="operator" value="web-operator" autocomplete="off" />
+          </label>
+          <label class="toggle">
+            <input id="autoApprove" type="checkbox" />
+            <span>Aprobar reembolsos automáticamente</span>
+          </label>
+        </section>
+
+        <section class="quick-tests" aria-label="Pruebas rápidas">
+          <button data-example="¿Cuántos días tengo para reportar un pedido que llegó incompleto?">Política</button>
+          <button data-example="Consulta la orden ORD-1001. Mi identificador es CLI-001.">Orden</button>
+          <button data-example="Registra una solicitud de reembolso por pedido incompleto para ORD-1001, cliente CLI-001, por 40 USD.">Reembolso</button>
+          <button data-example="Registra una solicitud de reembolso por pedido incompleto para ORD-1001, cliente CLI-999, por 40 USD.">Identidad incorrecta</button>
+        </section>
+
+        <section class="chat" id="chat" aria-live="polite"></section>
+
+        <form class="composer" id="form">
+          <textarea id="message" rows="3" placeholder="Escribe una solicitud para el sistema multiagente..."></textarea>
+          <button id="send" type="submit">Enviar</button>
+        </form>
+      </section>
+
+      <aside class="inspector">
+        <div class="panel">
+          <h2>Ruta</h2>
+          <div class="trace" id="trace">Sin ejecución</div>
+        </div>
+        <div class="panel grid">
+          <div>
+            <span>Intención</span>
+            <strong id="intent">-</strong>
+          </div>
+          <div>
+            <span>Confianza</span>
+            <strong id="confidence">-</strong>
+          </div>
+          <div>
+            <span>Herramienta</span>
+            <strong id="tool">-</strong>
+          </div>
+          <div>
+            <span>Crítico</span>
+            <strong id="critic">-</strong>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>Seguridad</h2>
+          <dl>
+            <dt>Identidad</dt>
+            <dd id="identity">-</dd>
+            <dt>Aprobación</dt>
+            <dd id="approval">-</dd>
+            <dt>Auditoría</dt>
+            <dd id="audit">-</dd>
+          </dl>
+        </div>
+        <div class="panel">
+          <h2>Estado</h2>
+          <pre id="state">{}</pre>
+        </div>
+        <div class="panel">
+          <h2>Consola</h2>
+          <pre id="console"></pre>
+        </div>
+      </aside>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

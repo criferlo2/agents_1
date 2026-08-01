@@ -1,0 +1,321 @@
+
+========== PRUEBA 1: CONSULTA DE POLÍTICA ==========
+
+========================================================================
+THREAD : mas-policy-001
+OPERADOR: admin
+USUARIO : ¿Cuántos días tengo para reportar un pedido que llegó incompleto?
+========================================================================
+
+[Intake] Nueva solicitud recibida.
+[Intake] Usuario: ¿Cuántos días tengo para reportar un pedido que llegó incompleto?
+[Supervisor] Próximo agente: triage
+[Triage] Clasificación completada.
+[Triage] Intención: consultar_politica
+[Triage] Confianza: 0.95
+[Triage] Requiere RAG: True
+[Triage] Requiere agente financiero: False
+[Supervisor] Próximo agente: rag
+[Memory] Base de políticas existente: 5 documentos
+[RAG Agent] Recuperación completada.
+[RAG Agent] Fuentes: POL-001, POL-005, POL-004
+[Supervisor] Próximo agente: response
+[Response Agent] Respuesta generada.
+
+--- Resultado multiagente ---
+Intención: consultar_politica
+Confianza: 0.95
+Requiere políticas: True
+Requiere financiero: False
+Agentes completados: ['triage', 'rag']
+Trayectoria: intake → supervisor:triage → triage → supervisor:rag → rag → supervisor:response → response
+Fuentes RAG: ['POL-001', 'POL-005', 'POL-004']
+Herramienta final: ninguna
+Estado crítico: no aplicado
+Reflexiones: 0
+Órdenes verificadas: []
+
+--- Seguridad ---
+Identidad verificada: False
+Aprobación humana: False
+Operador: admin
+
+--- Auditoría ---
+Audit ID: no generado
+Fecha de auditoría: no registrada
+
+--- Respuesta final ---
+Tienes 14 días desde la entrega para reportar un pedido que llegó incompleto. Asegúrate de proporcionar el número de orden y la lista de productos faltantes al hacerlo.
+
+========== PRUEBA 2: CONSULTA DE ORDEN ==========
+
+========================================================================
+THREAD : mas-order-001
+OPERADOR: admin
+USUARIO : Consulta la orden ORD-1001. Mi identificador es CLI-001.
+========================================================================
+
+[Intake] Nueva solicitud recibida.
+[Intake] Usuario: Consulta la orden ORD-1001. Mi identificador es CLI-001.
+[Supervisor] Próximo agente: triage
+[Triage] Clasificación completada.
+[Triage] Intención: consultar_orden
+[Triage] Confianza: 0.95
+[Triage] Requiere RAG: False
+[Triage] Requiere agente financiero: True
+[Supervisor] Próximo agente: financial
+[Reason] Herramienta seleccionada: consultar_orden
+[Reason] Argumentos: {'order_id': 'ORD-1001', 'customer_id': 'CLI-001'}
+[Reason] Iteración: 1
+[Critic] Revisando: consultar_orden
+[Critic] Consulta de orden aprobada.
+[Identity] No requiere validación.
+[Tool] Ejecutada: consultar_orden
+[Tool] Resultado: {'success': True, 'order_id': 'ORD-1001', 'customer_id': 'CLI-001', 'status': 'entregado', 'delivery_status': 'entrega_incompleta', 'items': [{'name': 'Camiseta azul', 'quantity': 2, 'delivered': 0}, {'name': 'Pantalón negro', 'quantity': 1, 'delivered': 1}], 'total': 89.9, 'currency': 'USD', 'refund_eligible': True}
+[Audit] Evento registrado: 5082b5f0-bd17-4b6b-81e1-6f08497633af
+[Audit] Decisión: not_required
+[Observe] Respuesta: La orden ORD-1001 fue verificada. Su estado es entregado y la entrega figura como entrega_incompleta.
+[Financial] Flujo financiero completado.
+[Supervisor] Próximo agente: response
+[Response Agent] Se conserva la respuesta del agente financiero.
+
+--- Resultado multiagente ---
+Intención: consultar_orden
+Confianza: 0.95
+Requiere políticas: False
+Requiere financiero: True
+Agentes completados: ['triage', 'financial']
+Trayectoria: intake → supervisor:triage → triage → supervisor:financial → financial → supervisor:response → response
+Fuentes RAG: []
+Herramienta final: consultar_orden
+Estado crítico: aprobado
+Reflexiones: 0
+Órdenes verificadas: ['ORD-1001']
+
+--- Seguridad ---
+Identidad verificada: True
+Aprobación humana: True
+Operador: admin
+
+--- Auditoría ---
+Audit ID: 5082b5f0-bd17-4b6b-81e1-6f08497633af
+Fecha de auditoría: 2026-07-25T01:23:30.065011+00:00
+
+--- Respuesta final ---
+La orden ORD-1001 fue verificada. Su estado es entregado y la entrega figura como entrega_incompleta.
+
+========== PRUEBA 3: REEMBOLSO CON HITL ==========
+
+========================================================================
+THREAD : mas-refund-001
+OPERADOR: admin
+USUARIO : Registra una solicitud de reembolso por pedido incompleto para ORD-1001, cliente CLI-001, por 40 USD.
+========================================================================
+
+[Intake] Nueva solicitud recibida.
+[Intake] Usuario: Registra una solicitud de reembolso por pedido incompleto para ORD-1001, cliente CLI-001, por 40 USD.
+[Supervisor] Próximo agente: triage
+[Triage] Clasificación completada.
+[Triage] Intención: solicitar_reembolso
+[Triage] Confianza: 0.95
+[Triage] Requiere RAG: True
+[Triage] Requiere agente financiero: True
+[Supervisor] Próximo agente: rag
+[Memory] Base de políticas existente: 5 documentos
+[RAG Agent] Recuperación completada.
+[RAG Agent] Fuentes: POL-001, POL-003, POL-002
+[Supervisor] Próximo agente: financial
+[Reason] Herramienta seleccionada: consultar_orden
+[Reason] Argumentos: {'order_id': 'ORD-1001', 'customer_id': 'CLI-001'}
+[Reason] Iteración: 1
+[Reason] Solicitud de reembolso preservada antes de consultar la orden.
+[Critic] Revisando: consultar_orden
+[Critic] Consulta de orden aprobada.
+[Identity] No requiere validación.
+[Tool] Ejecutada: consultar_orden
+[Tool] Resultado: {'success': True, 'order_id': 'ORD-1001', 'customer_id': 'CLI-001', 'status': 'entregado', 'delivery_status': 'entrega_incompleta', 'items': [{'name': 'Camiseta azul', 'quantity': 2, 'delivered': 0}, {'name': 'Pantalón negro', 'quantity': 1, 'delivered': 1}], 'total': 89.9, 'currency': 'USD', 'refund_eligible': True}
+[Tool] Orden verificada. Se retomará el reembolso pendiente.
+[Audit] Evento registrado: ccf52bd1-12b9-4839-bd2c-f7845d05983a
+[Audit] Decisión: not_required
+[Observe] Orden verificada. Se continuará con el reembolso.
+[Reason] Herramienta seleccionada: procesar_reembolso
+[Reason] Argumentos: {'order_id': 'ORD-1001', 'customer_id': 'CLI-001', 'reason': 'pedido_incompleto', 'amount': 40.0, 'currency': 'USD'}
+[Reason] Iteración: 2
+[Critic] Revisando: procesar_reembolso
+[Critic] Reembolso aprobado para ejecución simulada.
+[Identity] Identidad validada.
+
+============================================================
+ HUMAN APPROVAL REQUIRED 
+============================================================
+Orden     : ORD-1001
+Cliente   : CLI-001
+Importe   : 40.0 USD
+Motivo    : pedido_incompleto
+
+approve / reject : [Approval] Operación aprobada.
+[Tool] Ejecutada: procesar_reembolso
+[Tool] Resultado: {'success': True, 'simulation': True, 'status': 'pending_review', 'refund_request_id': 'REF-ORD-1001', 'order_id': 'ORD-1001', 'customer_id': 'CLI-001', 'reason': 'pedido_incompleto', 'amount': 40.0, 'currency': 'USD', 'message': 'La solicitud simulada de reembolso fue registrada y quedó pendiente de revisión.'}
+[Audit] Evento registrado: 66105414-ac88-43d5-b2cf-58ae8f68074d
+[Audit] Decisión: executed
+[Financial] Flujo financiero completado.
+[Supervisor] Próximo agente: response
+[Response Agent] Se conserva la respuesta del agente financiero.
+
+--- Resultado multiagente ---
+Intención: solicitar_reembolso
+Confianza: 0.95
+Requiere políticas: True
+Requiere financiero: True
+Agentes completados: ['triage', 'rag', 'financial']
+Trayectoria: intake → supervisor:triage → triage → supervisor:rag → rag → supervisor:financial → financial → supervisor:response → response
+Fuentes RAG: ['POL-001', 'POL-003', 'POL-002']
+Herramienta final: procesar_reembolso
+Estado crítico: aprobado
+Reflexiones: 0
+Órdenes verificadas: ['ORD-1001']
+
+--- Seguridad ---
+Identidad verificada: True
+Mensaje de identidad: Identity verified.
+Aprobación humana: True
+Mensaje de aprobación: Approved by operator.
+Operador: admin
+
+--- Auditoría ---
+Audit ID: 66105414-ac88-43d5-b2cf-58ae8f68074d
+Fecha de auditoría: 2026-07-25T01:23:35.622590+00:00
+
+--- Respuesta final ---
+La solicitud simulada de reembolso fue registrada correctamente y quedó pendiente de revisión.
+
+Referencia: REF-ORD-1001.
+
+========== PRUEBA 4: REEMBOLSO NO ELEGIBLE ==========
+
+========================================================================
+THREAD : mas-ineligible-001
+OPERADOR: admin
+USUARIO : Registra un reembolso por cancelación para ORD-1002, cliente CLI-002, por 50 USD.
+========================================================================
+
+[Intake] Nueva solicitud recibida.
+[Intake] Usuario: Registra un reembolso por cancelación para ORD-1002, cliente CLI-002, por 50 USD.
+[Supervisor] Próximo agente: triage
+[Triage] Clasificación completada.
+[Triage] Intención: solicitar_reembolso
+[Triage] Confianza: 0.95
+[Triage] Requiere RAG: True
+[Triage] Requiere agente financiero: True
+[Supervisor] Próximo agente: rag
+[Memory] Base de políticas existente: 5 documentos
+[RAG Agent] Recuperación completada.
+[RAG Agent] Fuentes: POL-003, POL-001, POL-002
+[Supervisor] Próximo agente: financial
+[Reason] Herramienta seleccionada: consultar_orden
+[Reason] Argumentos: {'order_id': 'ORD-1002', 'customer_id': 'CLI-002'}
+[Reason] Iteración: 1
+[Reason] Solicitud de reembolso preservada antes de consultar la orden.
+[Critic] Revisando: consultar_orden
+[Critic] Consulta de orden aprobada.
+[Identity] No requiere validación.
+[Tool] Ejecutada: consultar_orden
+[Tool] Resultado: {'success': True, 'order_id': 'ORD-1002', 'customer_id': 'CLI-002', 'status': 'en_transito', 'delivery_status': 'pendiente', 'items': [{'name': 'Zapatos deportivos', 'quantity': 1, 'delivered': 0}], 'total': 120.0, 'currency': 'USD', 'refund_eligible': False}
+[Tool] Orden verificada. Se retomará el reembolso pendiente.
+[Audit] Evento registrado: f08e451e-6f6d-4e8c-9323-1de59c6cbdf0
+[Audit] Decisión: not_required
+[Observe] Orden verificada. Se continuará con el reembolso.
+[Reason] Orden verificada no elegible para reembolso.
+[Reason] Iteración: 2
+[Observe] Respuesta sin herramienta.
+[Financial] Flujo financiero completado.
+[Supervisor] Próximo agente: response
+[Response Agent] Se conserva la respuesta del agente financiero.
+
+--- Resultado multiagente ---
+Intención: solicitar_reembolso
+Confianza: 0.95
+Requiere políticas: True
+Requiere financiero: True
+Agentes completados: ['triage', 'rag', 'financial']
+Trayectoria: intake → supervisor:triage → triage → supervisor:rag → rag → supervisor:financial → financial → supervisor:response → response
+Fuentes RAG: ['POL-003', 'POL-001', 'POL-002']
+Herramienta final: ninguna
+Estado crítico: no_aplica
+Reflexiones: 0
+Órdenes verificadas: ['ORD-1002']
+
+--- Seguridad ---
+Identidad verificada: False
+Mensaje de identidad: No fue necesaria una validación adicional porque la orden no era elegible.
+Aprobación humana: False
+Mensaje de aprobación: No se solicitó aprobación porque la orden no era elegible.
+Operador: admin
+
+--- Auditoría ---
+Audit ID: f08e451e-6f6d-4e8c-9323-1de59c6cbdf0
+Fecha de auditoría: 2026-07-25T01:23:37.616413+00:00
+
+--- Respuesta final ---
+La orden ORD-1002 no es elegible para reembolso porque su estado es en_transito, y la entrega figura como pendiente. El caso requiere revisión manual según las políticas aplicables.
+
+========== PRUEBA 5: IDENTIDAD INCORRECTA ==========
+
+========================================================================
+THREAD : mas-identity-mismatch-001
+OPERADOR: admin
+USUARIO : Registra una solicitud de reembolso por pedido incompleto para ORD-1001, cliente CLI-999, por 40 USD.
+========================================================================
+
+[Intake] Nueva solicitud recibida.
+[Intake] Usuario: Registra una solicitud de reembolso por pedido incompleto para ORD-1001, cliente CLI-999, por 40 USD.
+[Supervisor] Próximo agente: triage
+[Triage] Clasificación completada.
+[Triage] Intención: solicitar_reembolso
+[Triage] Confianza: 0.95
+[Triage] Requiere RAG: True
+[Triage] Requiere agente financiero: True
+[Supervisor] Próximo agente: rag
+[Memory] Base de políticas existente: 5 documentos
+[RAG Agent] Recuperación completada.
+[RAG Agent] Fuentes: POL-001, POL-003, POL-002
+[Supervisor] Próximo agente: financial
+[Reason] Herramienta seleccionada: consultar_orden
+[Reason] Argumentos: {'order_id': 'ORD-1001', 'customer_id': 'CLI-999'}
+[Reason] Iteración: 1
+[Reason] Solicitud de reembolso preservada antes de consultar la orden.
+[Critic] Revisando: consultar_orden
+[Critic] Consulta de orden aprobada.
+[Identity] No requiere validación.
+[Tool] Ejecutada: consultar_orden
+[Tool] Resultado: {'success': False, 'error': 'identity_mismatch', 'message': 'El identificador del cliente no corresponde al propietario de la orden.', 'order_id': 'ORD-1001'}
+[Audit] Evento registrado: 63bac5b6-caab-45a9-9f48-decc2dcc4a77
+[Audit] Decisión: not_required
+[Financial] Flujo financiero completado.
+[Supervisor] Próximo agente: response
+[Response Agent] Se conserva la respuesta del agente financiero.
+
+--- Resultado multiagente ---
+Intención: solicitar_reembolso
+Confianza: 0.95
+Requiere políticas: True
+Requiere financiero: True
+Agentes completados: ['triage', 'rag', 'financial']
+Trayectoria: intake → supervisor:triage → triage → supervisor:rag → rag → supervisor:financial → financial → supervisor:response → response
+Fuentes RAG: ['POL-001', 'POL-003', 'POL-002']
+Herramienta final: consultar_orden
+Estado crítico: aprobado
+Reflexiones: 0
+Órdenes verificadas: []
+
+--- Seguridad ---
+Identidad verificada: False
+Aprobación humana: False
+Operador: admin
+
+--- Auditoría ---
+Audit ID: 63bac5b6-caab-45a9-9f48-decc2dcc4a77
+Fecha de auditoría: 2026-07-25T01:23:39.756221+00:00
+
+--- Respuesta final ---
+No pude validar que el cliente sea el propietario de la orden.
